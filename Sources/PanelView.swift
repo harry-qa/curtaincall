@@ -177,7 +177,7 @@ struct PanelView: View {
 
     private var detail: String {
         switch phase {
-        case .watching: "원격으로 접속하면 화면 밝기를 0%로 낮춰요."
+        case .watching: "원격으로 들어오면 커튼이 닫히고 밝기를 0% 낮춥니다."
         case .closed: "접속이 끝나면 화면 밝기가 \(model.original.map { "\(Int(($0 * 100).rounded()))%로" } ?? "원래 밝기로") 돌아와요."
         case .raised: "직접 조절한 밝기를 유지하고 있어요."
         case .failed: "화면을 어둡게 하지 못했어요. 다시 시도하고 있어요."
@@ -326,7 +326,7 @@ struct PanelView: View {
     private var notice: some View {
         HStack(spacing: 5) {
             Glyph(name: "Lock", size: 13)
-            Text("화면만 어두워져요. Mac은 잠기지 않아요.")
+            Text("화면만 어두워져요. Mac은 잠기지 않습니다.")
         }
         .font(.system(size: 12))
         .foregroundStyle(dim)
