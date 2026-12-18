@@ -6,7 +6,7 @@ macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
 
 ## 설치
 ### 방법 1: 내려받은 앱 쓰기
-1. [릴리스](https://github.com/harry-qa/curtaincall/releases/latest)에서 `CurtainCall-1.0.1.dmg`를 받아 열고, **커튼콜**을 **응용 프로그램** 폴더 바로가기로 끌어다 놓아요. (zip 파일도 있어요.)
+1. [릴리스](https://github.com/harry-qa/curtaincall/releases/latest)에서 `CurtainCall-1.1.0.dmg`를 받아 열고, **커튼콜**을 **응용 프로그램** 폴더 바로가기로 끌어다 놓아요. (zip 파일도 있어요.)
 2. 처음 열면 "확인되지 않은 개발자" 경고가 떠요. 애플 개발자 서명을 받지 않은 앱이라서 그래요.
 3. **시스템 설정 → 개인정보 보호 및 보안**으로 가서 맨 아래 **그래도 열기**를 눌러요. 처음 한 번만 하면 돼요.
    - 터미널로 하려면: `xattr -dr com.apple.quarantine /Applications/커튼콜.app`
@@ -23,9 +23,12 @@ macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
 
 ## 쓰는 법
 - 제거: `./uninstall.sh`
-  - 방법 1로 설치했다면 창에서 **맥을 켜면 자동으로 실행**을 끄고 **커튼콜 종료**를 누른 뒤, 앱을 휴지통으로 옮겨요.
-- 메뉴 막대의 커튼 아이콘을 누르면 창이 나와요. 아이콘이 안 보이면 응용 프로그램에서 **커튼콜**을 다시 열어 주세요.
-- **3초 미리 보기**를 누르면 실제로 화면이 3초 동안 어두워졌다가 돌아와요.
+  - 방법 1로 설치했다면 창에서 **로그인 시 자동 실행**을 끄고 **⋯ → 커튼콜 종료**를 누른 뒤, 앱을 휴지통으로 옮겨요.
+- 메뉴 막대의 커튼 아이콘을 누르면 창이 나와요. 바깥을 누르거나 Esc를 누르면 닫혀요. 아이콘이 안 보이면 응용 프로그램에서 **커튼콜**을 다시 열어 주세요.
+- 화면이 어두워진 동안에는 메뉴 막대 아이콘이 닫힌 커튼으로 바뀌어요.
+- **최근 접속**을 누르면 최근 3번의 접속 시각과 이용 시간이 펼쳐져요.
+- 오른쪽 위 **⋯** 메뉴에서 버전을 보고 커튼콜을 끌 수 있어요.
+- **3초 미리보기**를 누르면 실제로 화면이 3초 동안 어두워졌다가 돌아와요.
 
 ## 동작
 - 화면 공유로 접속해 있는 동안 macOS가 거는 "원격 사용자 접속 중" 표시를 1초마다 확인해요. 두 번 연속 보이면 접속, 네 번 연속 안 보이면 끊김으로 봐요.
@@ -46,10 +49,16 @@ macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
 - macOS 내부 기능으로 밝기를 바꾸기 때문에 큰 업데이트 뒤에 안 될 수 있어요.
 
 ## 개발
-- `Sources/Core.swift` 판단 로직, `System.swift` 밝기·접속 확인, `AppModel.swift` 상태, `Stage.swift` 무대 그림, `PanelView.swift` 창
+- `Sources/Core.swift` 판단 로직, `System.swift` 밝기·접속 확인, `AppModel.swift` 상태
+- `Sources/PanelView.swift` 창 화면, `Stage.swift` 커튼 무대, `Theme.swift` 색·그림·아이콘
+- 디자인: `DesignAssets/`에 디자인 가이드의 앱 아이콘(`Icons`), 무대 그림(`Stage`), 화면 아이콘(`UI`)이 있어요. 빌드할 때 그대로 앱에 넣어요.
+  - `UI`의 아이콘은 SVG 원본을 PDF로 바꿔 넣어요. SVG를 고쳤다면 `swiftc Tools/uiicons/main.swift -o /tmp/uiicons && /tmp/uiicons DesignAssets/UI`로 PDF를 다시 만들어 주세요.
 - `./build.sh <폴더>`: 그 폴더에 커튼콜.app만 만들기 (설치는 안 함)
 - `./dmg.sh <폴더>`: 배포용 DMG 만들기
 - `./test.sh`: 판단 로직 시험 (실제 화면은 안 건드려요)
-- `Tools/shots`: 상태별 화면을 그림으로 저장, `Tools/icon`: 앱 아이콘 만들기
+- `Tools/shots`: 상태별 화면을 그림으로 저장 (실제 밝기는 안 건드려요)
+  - `swiftc Sources/*.swift Tools/shots/main.swift -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker Info.plist -o /tmp/shots && /tmp/shots DesignAssets <저장 폴더>`
+  - 이름을 하나 더 주면 그 상태만 찍어요. `anim`을 주면 커튼이 닫히고 열리는 모습을 시간대별로 찍어요.
+  - 바탕화면 뒤에 창을 띄워 화면 캡처로 찍어서, 터미널에 화면 기록 권한이 있어야 해요.
 - 상태 보기: `/Applications/커튼콜.app/Contents/MacOS/CurtainCall --status`
 - 기록 보기: `log show --last 1h --predicate 'subsystem == "local.curtaincall"'`

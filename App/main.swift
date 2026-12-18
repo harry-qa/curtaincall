@@ -3,21 +3,30 @@ import Combine
 import ServiceManagement
 import SwiftUI
 
+/// 메뉴 막대 아래에 뜨는 둥근 창. 바깥을 누르거나 Esc를 누르면 닫힌다.
+final class FloatingPanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+    override func cancelOperation(_ sender: Any?) {
+        NotificationCenter.default.post(name: PanelView.escape, object: nil)
+    }
+}
+
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = AppModel(screen: BuiltInScreen(), store: FileStore())
     private var item: NSStatusItem!
-    private let popover = NSPopover()
-    private var window: NSWindow?
+    private var panel: FloatingPanel!
+    /// 창 윗변의 화면 위치. 기록을 펼쳐 높이가 바뀌어도 윗변을 그대로 둔다.
+    private var top: CGFloat = 0
+    private var clickWatch: Any?
     private var watch: AnyCancellable?
     private var signals: [DispatchSourceSignal] = []
 
     func applicationDidFinishLaunching(_ n: Notification) {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.target = self
-        item.button?.action = #selector(togglePopover)
-        popover.behavior = .transient
-        popover.contentViewController = host()
+        item.button?.action = #selector(togglePanel)
+        makePanel()
         watch = model.$phase.sink { [weak self] in self?.showIcon($0) }
         signals = [SIGTERM, SIGINT].map { sig in
             signal(sig, SIG_IGN)
@@ -42,40 +51,93 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
 
     func applicationWillTerminate(_ n: Notification) { model.shutDown() }
 
-    private func host() -> NSHostingController<PanelView> {
-        let h = NSHostingController(rootView: PanelView(model: model, quit: { NSApp.terminate(nil) }))
+    private func makePanel() {
+        let view = PanelView(model: model, quit: { NSApp.terminate(nil) }, close: { [weak self] in self?.hidePanel() })
+        let h = NSHostingController(rootView: view)
         h.sizingOptions = .preferredContentSize
-        return h
+        let p = FloatingPanel(contentRect: .init(x: 0, y: 0, width: 354, height: 498), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
+        p.contentViewController = h
+        p.isOpaque = false
+        p.backgroundColor = .clear
+        p.hasShadow = true
+        p.level = .popUpMenu
+        p.isFloatingPanel = true
+        p.hidesOnDeactivate = false
+        p.isReleasedWhenClosed = false
+        p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
+        p.title = "커튼콜"
+        NotificationCenter.default.addObserver(forName: NSWindow.didResizeNotification, object: p, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.keepTop() }
+        }
+        panel = p
     }
 
     private func showIcon(_ phase: AppModel.Phase) {
         let closed = phase == .closed || phase == .preview
         let label = closed ? "커튼콜, 화면을 어둡게 함" : phase == .off ? "커튼콜, 꺼짐" : "커튼콜"
-        item.button?.image = NSImage(systemSymbolName: closed ? "curtains.closed" : "curtains.open", accessibilityDescription: label)
+        // 디자인 가이드의 메뉴 막대용 커튼 그림. 없으면 시스템 기호를 쓴다.
+        let image: NSImage?
+        if let i = Bundle.main.image(forResource: closed ? "CurtainsClosedTemplate" : "CurtainsOpenTemplate") {
+            i.size = NSSize(width: 20, height: 18)
+            i.isTemplate = true
+            i.accessibilityDescription = label
+            image = i
+        } else {
+            image = NSImage(systemSymbolName: closed ? "curtains.closed" : "curtains.open", accessibilityDescription: label)
+        }
+        item.button?.image = image
         item.button?.appearsDisabled = phase == .off || phase == .unsupported
         item.button?.toolTip = label
     }
 
-    @objc private func togglePopover() {
-        guard let b = item.button else { return }
-        if popover.isShown { popover.performClose(nil); return }
-        model.refreshLoginItem()
-        popover.show(relativeTo: b.bounds, of: b, preferredEdge: .minY)
-        popover.contentViewController?.view.window?.makeKey()
+    @objc private func togglePanel() {
+        if panel.isVisible { hidePanel(); return }
+        guard let b = item.button, let w = b.window, let screen = w.screen else { showWindow(); return }
+        let at = w.convertToScreen(b.convert(b.bounds, to: nil))
+        present { size in
+            let area = screen.visibleFrame
+            let x = min(max(at.midX - size.width / 2, area.minX + 8), area.maxX - size.width - 8)
+            return NSPoint(x: x, y: at.minY - 6)
+        }
     }
 
+    /// 아이콘이 안 보일 때는 화면 가운데 위쪽에 연다.
     private func showWindow() {
-        model.refreshLoginItem()
-        if window == nil {
-            let w = NSWindow(contentViewController: host())
-            w.title = "커튼콜"
-            w.styleMask = [.titled, .closable]
-            w.isReleasedWhenClosed = false
-            w.center()
-            window = w
+        if panel.isVisible { panel.makeKey(); return }
+        present { size in
+            let area = (NSScreen.main ?? NSScreen.screens[0]).visibleFrame
+            return NSPoint(x: area.midX - size.width / 2, y: area.maxY - (area.height - size.height) / 3)
         }
-        NSApp.activate(ignoringOtherApps: true)
-        window?.makeKeyAndOrderFront(nil)
+    }
+
+    /// 윗변 위치를 정해 창을 띄운다.
+    private func present(topLeft: (NSSize) -> NSPoint) {
+        model.refreshLoginItem()
+        panel.layoutIfNeeded()
+        let size = panel.contentViewController?.view.fittingSize ?? panel.frame.size
+        let p = topLeft(size)
+        top = p.y
+        panel.setFrame(NSRect(x: p.x, y: p.y - size.height, width: size.width, height: size.height), display: true)
+        panel.makeKeyAndOrderFront(nil)
+        panel.invalidateShadow()
+        clickWatch = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+            MainActor.assumeIsolated { self?.hidePanel() }
+        }
+    }
+
+    private func keepTop() {
+        guard panel.isVisible else { return }
+        var f = panel.frame
+        if abs(f.maxY - top) > 0.5 {
+            f.origin.y = top - f.height
+            panel.setFrameOrigin(f.origin)
+        }
+        panel.invalidateShadow()
+    }
+
+    private func hidePanel() {
+        if let c = clickWatch { NSEvent.removeMonitor(c); clickWatch = nil }
+        panel.orderOut(nil)
     }
 }
 

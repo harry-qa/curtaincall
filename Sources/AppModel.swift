@@ -28,6 +28,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var opensAtLogin = false
     @Published private(set) var loginProblem: String?
     @Published private(set) var enabled = true
+    /// 미리 보기가 끝나는 시각. 화면에 남은 초를 보여 줄 때만 쓴다.
+    @Published private(set) var previewUntil: Date?
 
     private let defaults = UserDefaults.standard
     private let screen: Screen?
@@ -44,7 +46,7 @@ final class AppModel: ObservableObject {
     }
 
     /// 화면 시안을 찍을 때 쓰는, 아무것도 조절하지 않는 모델
-    init(sample phase: Phase, brightness: Float?, original: Float? = nil, since: Date? = nil, visits: [Visit] = []) {
+    init(sample phase: Phase, brightness: Float?, original: Float? = nil, since: Date? = nil, visits: [Visit] = [], opensAtLogin: Bool = true, loginProblem: String? = nil) {
         screen = nil
         dimmer = nil
         self.phase = phase
@@ -53,7 +55,16 @@ final class AppModel: ObservableObject {
         self.since = since
         self.visits = visits
         enabled = phase != .off
-        opensAtLogin = true
+        self.opensAtLogin = opensAtLogin
+        self.loginProblem = loginProblem
+        if phase == .preview { previewUntil = Date() + 3 }
+    }
+
+    /// 시안 모델에서만 상태를 바꾼다 (움직임 확인용). 실제 모델에서는 아무것도 안 한다.
+    func showSample(_ p: Phase, brightness b: Float?) {
+        guard dimmer == nil else { return }
+        phase = p
+        brightness = b
     }
 
     func start() {
@@ -100,6 +111,7 @@ final class AppModel: ObservableObject {
             self?.refresh()
         }
         previewEnd = end
+        previewUntil = Date() + 3
         refresh()
         DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: end)
     }
@@ -108,6 +120,7 @@ final class AppModel: ObservableObject {
         guard let end = previewEnd else { return }
         end.cancel()
         previewEnd = nil
+        previewUntil = nil
         dimmer?.restore()
     }
 

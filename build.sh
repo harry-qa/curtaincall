@@ -5,17 +5,16 @@ set -euo pipefail
 cd "$(dirname "$0")"
 OUT="${1:?만들 폴더를 적어 주세요}"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-B="$OUT/커튼콜.app/Contents"; rm -rf "$OUT/커튼콜.app"; mkdir -p "$B/MacOS" "$B/Resources" "$T/i.iconset"
+B="$OUT/커튼콜.app/Contents"; rm -rf "$OUT/커튼콜.app"; mkdir -p "$B/MacOS" "$B/Resources"
 
 for a in arm64 x86_64; do
   swiftc -O -target "$a-apple-macos14.0" Sources/*.swift App/main.swift -o "$T/CurtainCall-$a"
 done
 lipo -create "$T"/CurtainCall-* -output "$B/MacOS/CurtainCall"
-swiftc Sources/Stage.swift Tools/icon/main.swift -o "$T/icon" && "$T/icon" "$T/icon.png"
-for s in 16 32 128 256 512; do
-  sips -z $s $s "$T/icon.png" --out "$T/i.iconset/icon_${s}x${s}.png" >/dev/null
-  sips -z $((s*2)) $((s*2)) "$T/icon.png" --out "$T/i.iconset/icon_${s}x${s}@2x.png" >/dev/null
-done
-iconutil -c icns "$T/i.iconset" -o "$B/Resources/AppIcon.icns"
+# 디자인 가이드의 아이콘과 그림을 그대로 넣는다 (DesignAssets).
+cp DesignAssets/Icons/CurtainCall.icns "$B/Resources/AppIcon.icns"
+cp DesignAssets/Icons/*.png "$B/Resources/"
+cp DesignAssets/Stage/*.png "$B/Resources/"
+cp DesignAssets/UI/*.pdf "$B/Resources/"
 cp Info.plist "$B/Info.plist"
 codesign --force --sign - "$OUT/커튼콜.app"
