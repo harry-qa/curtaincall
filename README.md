@@ -6,7 +6,7 @@ macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
 
 ## 설치
 ### 방법 1: 내려받은 앱 쓰기
-1. [릴리스](https://github.com/harry-qa/curtaincall/releases/latest)에서 `CurtainCall-1.0.zip`을 받아 풀고, **커튼콜.app**을 응용 프로그램 폴더로 옮겨요.
+1. [릴리스](https://github.com/harry-qa/curtaincall/releases/latest)에서 `CurtainCall-1.0.1.zip`을 받아 풀고, **커튼콜.app**을 응용 프로그램 폴더로 옮겨요.
 2. 처음 열면 "확인되지 않은 개발자" 경고가 떠요. 애플 개발자 서명을 받지 않은 앱이라서 그래요.
 3. **시스템 설정 → 개인정보 보호 및 보안**으로 가서 맨 아래 **그래도 열기**를 눌러요. 처음 한 번만 하면 돼요.
    - 터미널로 하려면: `xattr -dr com.apple.quarantine /Applications/커튼콜.app`

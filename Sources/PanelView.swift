@@ -46,8 +46,13 @@ struct PanelView: View {
                     Button("커튼콜 종료", action: quit).help("어두운 상태였다면 원래 밝기로 되돌리고 꺼요")
                 }
                 .controlSize(.large)
-                Text("화면만 어둡게 해요. 맥을 잠그지는 않아요.")
-                    .font(.system(size: 12)).foregroundStyle(.secondary)
+                HStack(alignment: .firstTextBaseline) {
+                    Text("화면만 어둡게 해요. 맥을 잠그지는 않습니다.")
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    if let v = Self.version { Text("v\(v)").monospacedDigit().foregroundStyle(.tertiary) }
+                }
+                .font(.system(size: 12))
             }
             .padding(20)
         }
@@ -94,7 +99,7 @@ struct PanelView: View {
     private var detail: String {
         switch model.phase {
         case .off: "원격으로 접속해도 화면이 그대로 보여요."
-        case .watching: "원격으로 들어오면 커튼이 닫히고 밝기가 0이 돼요."
+        case .watching: "원격으로 들어오면 커튼이 닫히고 밝기가 0이 됩니다."
         case .closed:
             "\(model.since.map { Self.clock($0) + "부터 접속 중. " } ?? "")끊기면 \(model.original.map { "\(Int(($0 * 100).rounded()))%로" } ?? "원래 밝기로") 돌아와요."
         case .raised: "누가 밝기를 올려서 그대로 뒀어요."
@@ -104,6 +109,8 @@ struct PanelView: View {
         case .unsupported: "이 macOS에서는 밝기 조절 기능을 찾지 못했어요."
         }
     }
+
+    private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
 
     private static func formatter(_ f: String) -> DateFormatter {
         let d = DateFormatter(); d.locale = Locale(identifier: "ko_KR"); d.dateFormat = f; return d
