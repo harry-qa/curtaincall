@@ -15,6 +15,8 @@ struct PanelView: View {
 
     /// Esc를 누르면 창 쪽에서 보내는 알림
     static let escape = Notification.Name("CurtainCallEscape")
+    /// 창이 닫혔을 때 보내는 알림. 열어 둔 ⋯ 메뉴를 접는다.
+    static let hidden = Notification.Name("CurtainCallHidden")
 
     init(model: AppModel, quit: @escaping () -> Void = {}, close: @escaping () -> Void = {}, showsHistory: Bool = false, showsMenu: Bool = false) {
         self.model = model
@@ -66,6 +68,12 @@ struct PanelView: View {
         .onReceive(NotificationCenter.default.publisher(for: Self.escape)) { _ in
             if showsMenu { showsMenu = false } else { close() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: Self.hidden)) { _ in showsMenu = false }
+        // 상태가 바뀌면 화면 읽기 사용자에게 알린다 (시안의 aria-live).
+        .onChange(of: model.phase) {
+            NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
+                                 userInfo: [.announcement: "\(title). \(detail)", .priority: NSAccessibilityPriorityLevel.high.rawValue])
+        }
     }
 
     // MARK: 헤더
@@ -85,6 +93,7 @@ struct PanelView: View {
             }
             .help("더 보기")
             .accessibilityLabel("더 보기")
+            .accessibilityValue(showsMenu ? "펼침" : "접힘")
         }
         .padding(.trailing, 2)
         .frame(height: 53)
@@ -187,7 +196,8 @@ struct PanelView: View {
                     .padding(.leading, 3).padding(.trailing, 1)
                 Text(title).font(.system(size: 20, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
-                timer
+                // 매초 바뀌는 숫자를 화면 읽기가 계속 읽지 않게 숨긴다.
+                timer.accessibilityHidden(true)
             }
             .frame(minHeight: 28)
             Text(detail).font(.system(size: 13)).foregroundStyle(dim)
@@ -265,8 +275,7 @@ struct PanelView: View {
         }
         .overlay(alignment: .top) { Separator() }
         .accessibilityLabel("최근 접속")
-        .accessibilityValue(historySummary)
-        .accessibilityHint(showsHistory ? "접기" : "펼치기")
+        .accessibilityValue("\(historySummary), \(showsHistory ? "펼침" : "접힘")")
     }
 
     private var historyLog: some View {
@@ -342,11 +351,14 @@ struct PanelView: View {
     }
     private static let time = formatter("HH:mm")
     private static let date = formatter("M월 d일 HH:mm")
+    private static let fullDate = formatter("yyyy년 M월 d일 HH:mm")
     static func clock(_ d: Date) -> String { time.string(from: d) }
     static func day(_ d: Date) -> String {
         if Calendar.current.isDateInToday(d) { return "오늘 " + clock(d) }
         if Calendar.current.isDateInYesterday(d) { return "어제 " + clock(d) }
-        return date.string(from: d)
+        // 올해가 아니면 연도를 붙인다.
+        let cal = Calendar.current
+        return cal.component(.year, from: d) == cal.component(.year, from: Date()) ? date.string(from: d) : fullDate.string(from: d)
     }
     static func length(_ v: Visit) -> String {
         let m = Int(v.end.timeIntervalSince(v.start) / 60)
@@ -389,6 +401,12 @@ private struct SwitchRow: View {
             // 크기는 OS가 정하되, 시안(34 × 21pt)에 가장 가까운 작은 크기를 쓴다.
             Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).controlSize(.small).tint(Palette.control)
         }
+        // 화면 읽기에서는 줄 전체를 스위치 하나로 읽는다.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(isOn ? "켬" : "끔")
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityAction { if !disabled { isOn.toggle() } }
         .padding(.horizontal, 14)
         .frame(minHeight: 46)
         .background(hover && !disabled ? Palette.hover : .clear)

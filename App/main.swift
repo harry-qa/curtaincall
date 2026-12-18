@@ -66,8 +66,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         p.isReleasedWhenClosed = false
         p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
         p.title = "커튼콜"
-        NotificationCenter.default.addObserver(forName: NSWindow.didResizeNotification, object: p, queue: .main) { [weak self] _ in
+        p.canHide = false
+        let nc = NotificationCenter.default
+        nc.addObserver(forName: NSWindow.didResizeNotification, object: p, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.keepTop() }
+        }
+        // 팝오버처럼, 다른 앱으로 넘어가거나 공간·모니터가 바뀌면 닫는다.
+        for (center, name, object) in [
+            (nc, NSWindow.didResignKeyNotification, p as AnyObject?),
+            (nc, NSApplication.didChangeScreenParametersNotification, nil),
+            (NSWorkspace.shared.notificationCenter, NSWorkspace.activeSpaceDidChangeNotification, nil),
+            (NSWorkspace.shared.notificationCenter, NSWorkspace.didActivateApplicationNotification, nil),
+        ] {
+            center.addObserver(forName: name, object: object, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.hidePanel() }
+            }
         }
         panel = p
     }
@@ -120,7 +133,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.setFrame(NSRect(x: p.x, y: p.y - size.height, width: size.width, height: size.height), display: true)
         panel.makeKeyAndOrderFront(nil)
         panel.invalidateShadow()
-        clickWatch = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
+        if let c = clickWatch { NSEvent.removeMonitor(c) }
+        clickWatch = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { [weak self] _ in
             MainActor.assumeIsolated { self?.hidePanel() }
         }
     }
@@ -137,7 +151,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func hidePanel() {
         if let c = clickWatch { NSEvent.removeMonitor(c); clickWatch = nil }
+        guard panel.isVisible else { return }
         panel.orderOut(nil)
+        NotificationCenter.default.post(name: PanelView.hidden, object: nil)
     }
 }
 

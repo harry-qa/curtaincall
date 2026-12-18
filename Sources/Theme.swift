@@ -45,13 +45,33 @@ enum Palette {
 @MainActor
 enum Art {
     static var folder: URL?
-    private static var cache: [String: NSImage] = [:]
+    /// 못 찾은 그림도 기억해서 매번 다시 찾지 않는다.
+    private static var cache: [String: NSImage?] = [:]
 
     static func image(_ name: String) -> NSImage? {
         if let i = cache[name] { return i }
-        let found = folder.flatMap { load(name, from: $0) } ?? Bundle.main.image(forResource: name)
-        cache[name] = found
+        var found = folder.flatMap { load(name, from: $0) } ?? Bundle.main.image(forResource: name)
+        // 헤더 아이콘(34pt)은 1024px 원본 대신 작게 줄여 메모리에 둔다.
+        if name == "CurtainCall", let big = found { found = shrink(big, to: 34) }
+        cache[name] = .some(found)
         return found
+    }
+
+    private static func shrink(_ img: NSImage, to pt: CGFloat) -> NSImage {
+        let small = NSImage(size: NSSize(width: pt, height: pt))
+        for scale in [1, 2, 3] as [CGFloat] {
+            let px = Int(pt * scale)
+            guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px, bitsPerSample: 8, samplesPerPixel: 4,
+                                             hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { continue }
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+            NSGraphicsContext.current?.imageInterpolation = .high
+            img.draw(in: NSRect(x: 0, y: 0, width: px, height: px))
+            NSGraphicsContext.restoreGraphicsState()
+            rep.size = small.size
+            small.addRepresentation(rep)
+        }
+        return small
     }
 
     /// name.png, name@2x.png, name@3x.png를 한 그림으로 묶는다. PDF면 그대로 읽는다.
@@ -83,6 +103,7 @@ struct Glyph: View {
     var body: some View {
         if let i = Art.image(name) {
             Image(nsImage: i).renderingMode(.template).resizable().interpolation(.high).frame(width: size, height: size)
+                .accessibilityHidden(true)  // 꾸밈용 아이콘
         } else {
             Color.clear.frame(width: size, height: size)
         }

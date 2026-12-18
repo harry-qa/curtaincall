@@ -34,6 +34,8 @@ final class AppModel: ObservableObject {
     private let defaults = UserDefaults.standard
     private let screen: Screen?
     private let dimmer: Dimmer?
+    /// 화면 시안용 모델인지
+    private let isSample: Bool
     private var timer: DispatchSourceTimer?
     private var previewEnd: DispatchWorkItem?
     private var previewing: Bool { previewEnd != nil }
@@ -42,6 +44,7 @@ final class AppModel: ObservableObject {
 
     init(screen: Screen?, store: Store) {
         self.screen = screen
+        isSample = false
         dimmer = screen.map { Dimmer(screen: $0, store: store, log: { Self.logger.notice("\($0, privacy: .public)") }) }
     }
 
@@ -49,6 +52,7 @@ final class AppModel: ObservableObject {
     init(sample phase: Phase, brightness: Float?, original: Float? = nil, since: Date? = nil, visits: [Visit] = [], opensAtLogin: Bool = true, loginProblem: String? = nil) {
         screen = nil
         dimmer = nil
+        isSample = true
         self.phase = phase
         self.brightness = brightness
         self.original = original
@@ -62,7 +66,7 @@ final class AppModel: ObservableObject {
 
     /// 시안 모델에서만 상태를 바꾼다 (움직임 확인용). 실제 모델에서는 아무것도 안 한다.
     func showSample(_ p: Phase, brightness b: Float?) {
-        guard dimmer == nil else { return }
+        guard isSample else { return }
         phase = p
         brightness = b
     }
