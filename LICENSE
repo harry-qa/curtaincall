@@ -1,0 +1,83 @@
+커튼콜(CurtainCall) 무료 이용 약관
+
+Copyright (c) 2026 harry-qa. All rights reserved.
+
+커튼콜은 무료로 쓸 수 있는 앱이에요. 소스는 누구나 볼 수 있게 공개하지만,
+오픈소스 라이선스가 아니에요. 아래에서 허락한 것 말고는 모든 권리를 만든 사람이 가져요.
+
+1. 해도 되는 것
+   - 커튼콜을 무료로 받아서 설치하고 쓰는 것. 개인 맥이든 회사 맥이든,
+     업무용이든 상관없어요.
+   - 공식 릴리스 파일(DMG, zip)을 고치지 않은 그대로, 이 약관과 함께
+     다른 사람에게 무료로 전하는 것.
+   - 소스를 읽고, 자기 맥에서 쓰려고 직접 빌드해 설치하는 것.
+   - 자기 맥에서만 쓰려고 소스를 고쳐 보는 것. 고친 것을 남에게 주거나
+     공개하면 안 돼요.
+
+2. 하면 안 되는 것
+   - 고친 버전이나 이 소스로 만든 앱을 배포하거나 공개하는 것
+     (GitHub 등에 고친 소스를 올리는 것 포함).
+   - 커튼콜이나 그 소스를 팔거나, 돈을 받는 제품·서비스에 넣는 것.
+   - 이 소스의 전부나 일부를 다른 소프트웨어에 가져다 쓰는 것.
+   - 저작권 표시나 이 약관을 지우거나 바꾸는 것.
+   - 커튼콜이라는 이름과 아이콘을 써서 공식 앱인 것처럼 보이게 하는 것.
+
+3. GitHub에서 보기·포크
+   GitHub 이용 약관에 따라 GitHub 안에서 이 저장소를 보거나 포크할 수는 있어요.
+   하지만 그렇다고 이 약관이 허락하지 않은 권리가 생기지는 않아요.
+
+4. 기여
+   버그 제보와 의견은 언제든 환영해요. 코드 변경을 보내 주시면, 만든 사람이
+   그 변경을 이 약관이나 다른 조건으로 자유롭게 쓸 수 있다는 데 동의한 것으로 봐요.
+
+5. 보증 없음
+   커튼콜은 있는 그대로 제공해요. 어떤 보증도 하지 않으며, 커튼콜을 쓰거나
+   쓰지 못해서 생긴 손해에 대해 만든 사람은 책임지지 않아요.
+
+한국어와 영어 내용이 서로 다르면 한국어를 따라요.
+
+----------------------------------------------------------------------
+
+CurtainCall Free Use License
+
+Copyright (c) 2026 harry-qa. All rights reserved.
+
+CurtainCall is free to use. Its source code is publicly visible, but this is
+not an open source license. All rights not expressly granted below are
+reserved by the author.
+
+1. You may
+   - download, install and use CurtainCall free of charge, on personal or
+     work computers, for any purpose including work.
+   - share the official, unmodified release files (DMG, zip) with others,
+     free of charge, together with this license.
+   - read the source code and build it to install on your own Mac.
+   - modify the source code for use on your own Mac only. You may not share
+     or publish your modified version.
+
+2. You may not
+   - distribute or publish a modified version, or any software built from
+     this source code (including uploading modified source to GitHub or
+     elsewhere).
+   - sell CurtainCall or its source code, or include them in any paid
+     product or service.
+   - use all or part of this source code in other software.
+   - remove or alter the copyright notice or this license.
+   - use the CurtainCall name or icon in a way that suggests an official
+     release.
+
+3. Viewing and forking on GitHub
+   Under GitHub's Terms of Service you may view and fork this repository on
+   GitHub. Doing so grants no rights beyond those in this license.
+
+4. Contributions
+   Bug reports and feedback are welcome. By submitting code changes, you
+   agree that the author may use them freely, under this license or any
+   other terms.
+
+5. No warranty
+   CurtainCall is provided "as is", without warranty of any kind. The author
+   is not liable for any damages arising from the use of, or inability to
+   use, CurtainCall.
+
+If the Korean and English texts differ, the Korean text prevails.
