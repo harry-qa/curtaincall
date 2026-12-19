@@ -125,7 +125,11 @@ struct PanelView: View {
 
     // MARK: 무대 위 밝기
 
-    private var brightnessText: String { model.brightness.map { "\(Int(($0 * 100).rounded()))%" } ?? "—" }
+    /// macOS가 내장 화면을 꺼 둔 동안에는 밝기를 읽을 수 없어서 "꺼짐"으로 적는다.
+    private var brightnessText: String {
+        if phase == .screenOff { return "꺼짐" }
+        return model.brightness.map { "\(Int(($0 * 100).rounded()))%" } ?? "—"
+    }
 
     private var stage: some View {
         Stage(shut: shut ? 1 : 0, muted: muted, night: shut, reduceMotion: reduceMotion)
@@ -149,7 +153,7 @@ struct PanelView: View {
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.bubble))
         .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).inset(by: 0.5).stroke(Color.white.opacity(0.19), lineWidth: 1))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(model.brightness == nil ? "밝기 확인 불가" : "화면 밝기 \(brightnessText)")
+        .accessibilityLabel(phase == .screenOff ? "내장 화면 꺼짐" : model.brightness == nil ? "밝기 확인 불가" : "화면 밝기 \(brightnessText)")
     }
 
     // MARK: 상태
