@@ -129,6 +129,34 @@ final class Dimmer {
     private func percent(_ v: Float) -> String { "\(Int((v * 100).rounded()))%" }
 }
 
+/// 창과 메뉴 막대 아이콘이 보여 줄 상태
+enum CurtainCallPhase: Equatable {
+    case off            // 자동 끄기를 꺼 둠
+    case watching       // 접속을 기다리는 중
+    case closed         // 접속 중, 화면을 어둡게 함
+    case raised         // 접속 중, 누가 밝기를 직접 올림
+    case failed         // 접속 중인데 아직 어둡게 하지 못함
+    case screenOff      // 접속 중, macOS가 내장 화면을 꺼 둠 (화면 공유 고성능 모드)
+    case preview        // 미리 보기 중
+    case noScreen       // 내장 화면이 없음 (덮개를 닫은 상태 등)
+    case unsupported    // 밝기를 조절할 수 없는 macOS
+}
+
+/// 지금 보여 줄 상태를 정한다.
+/// - brightness: 내장 화면 밝기. 화면이 없으면 nil
+/// - lidOpen: 덮개가 있고 열려 있는지. 덮개가 열렸는데 접속 중에 내장 화면이 없으면 macOS가 꺼 둔 것이다.
+/// - connected: 접속 중으로 기록하고 있는지
+/// - dimmed: 이번 접속에서 밝기를 실제로 내렸는지
+func decidePhase(supported: Bool, previewing: Bool, enabled: Bool, brightness: Float?, lidOpen: Bool, connected: Bool, dimmed: Bool) -> CurtainCallPhase {
+    if !supported { return .unsupported }
+    if previewing { return .preview }
+    if !enabled { return .off }
+    guard let brightness else { return connected && lidOpen ? .screenOff : .noScreen }
+    if !connected { return .watching }
+    if !dimmed { return .failed }
+    return brightness <= Dimmer.drift ? .closed : .raised
+}
+
 /// macOS의 "잠자기 막음" 목록에서 화면 공유 접속이 있는지 본다.
 /// screensharingd는 접속 중에만 이 표시를 걸고 끊긴 것을 아는 순간 지운다.
 /// (프로그램 자체는 끊긴 뒤에도 15초 더 떠 있고, UserIsActive 표시도 그때까지 남아서 기준으로 쓸 수 없다.)

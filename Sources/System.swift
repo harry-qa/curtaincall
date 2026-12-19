@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import IOKit
 import IOKit.pwr_mgt
 
 /// 맥북 내장 화면. 공개된 밝기 API가 없어 macOS 내부 프레임워크를 쓴다.
@@ -34,6 +35,14 @@ final class BuiltInScreen: Screen {
         guard let id else { return false }
         return set(id, v) == 0
     }
+}
+
+/// 맥북 덮개가 닫혀 있는지. 덮개가 없는 Mac이거나 알 수 없으면 nil
+func lidClosed() -> Bool? {
+    let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+    guard root != 0 else { return nil }
+    defer { IOObjectRelease(root) }
+    return IORegistryEntryCreateCFProperty(root, "AppleClamshellState" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? Bool
 }
 
 final class FileStore: Store {

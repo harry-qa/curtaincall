@@ -20,6 +20,8 @@ MainActor.assumeIsolated {
         ("closed-unknown", { AppModel(sample: .closed, brightness: 0, since: now - 765, visits: v) }, false, false),
         ("raised", { AppModel(sample: .raised, brightness: 0.4, original: 0.68, since: now - 765, visits: v) }, false, false),
         ("failed", { AppModel(sample: .failed, brightness: 0.68, since: now - 10, visits: v) }, false, false),
+        ("screenOff", { AppModel(sample: .screenOff, brightness: nil, original: 0.47, since: now - 765, visits: v) }, false, false),
+        ("screenOff-unknown", { AppModel(sample: .screenOff, brightness: nil, since: now - 765, visits: v) }, false, false),
         ("off", { AppModel(sample: .off, brightness: 0.68, visits: v) }, false, false),
         ("preview", { AppModel(sample: .preview, brightness: 0, visits: v) }, false, false),
         ("noScreen", { AppModel(sample: .noScreen, brightness: nil, visits: v) }, false, false),
@@ -27,6 +29,8 @@ MainActor.assumeIsolated {
         ("history", { AppModel(sample: .watching, brightness: 0.68, visits: v, opensAtLogin: false) }, true, false),
         ("empty", { AppModel(sample: .watching, brightness: 0.68) }, true, false),
         ("menu", { AppModel(sample: .watching, brightness: 0.68, visits: v) }, false, true),
+        ("first-run", { AppModel(sample: .watching, brightness: 0.68, opensAtLogin: false, loginHint: "켜 두면 Mac에 로그인할 때 커튼콜이 함께 시작돼요.") }, false, false),
+        ("login-failed", { AppModel(sample: .watching, brightness: 0.68, visits: v, opensAtLogin: false, loginProblem: "설정하지 못했어요.\n시스템 설정의 로그인 항목에서 바꿔 주세요.") }, false, false),
         ("login-problem", { AppModel(sample: .watching, brightness: 0.68, visits: v, opensAtLogin: false, loginProblem: "시스템 설정의 로그인 항목에서 커튼콜을 허용해 주세요.") }, false, false),
     ]
     // anim: 대기 → 접속으로 바뀔 때 커튼과 달이 움직이는 모습을 시간대별로 찍는다.

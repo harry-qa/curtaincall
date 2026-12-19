@@ -36,9 +36,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return s
         }
         model.start()
+        // 다른 사본을 또 열면 그쪽은 바로 꺼지고, 여기서 창을 보여 준다.
+        DistributedNotificationCenter.default().addObserver(forName: showRequest, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.showWindow() }
+        }
         if !UserDefaults.standard.bool(forKey: "launchedBefore") {
             UserDefaults.standard.set(true, forKey: "launchedBefore")
-            model.setOpensAtLogin(true)
+            // 자동 실행은 묻지 않고 켜지 않는다. 창에서 직접 고르게 안내만 한다.
+            model.showLoginHint()
             showWindow()
         }
     }
@@ -86,8 +91,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func showIcon(_ phase: AppModel.Phase) {
-        let closed = phase == .closed || phase == .preview
-        let label = closed ? "커튼콜, 화면을 어둡게 함" : phase == .off ? "커튼콜, 꺼짐" : "커튼콜"
+        let closed = phase == .closed || phase == .screenOff || phase == .preview
+        let label = phase == .screenOff ? "커튼콜, macOS가 내장 화면을 꺼 둠" : closed ? "커튼콜, 화면을 어둡게 함" : phase == .off ? "커튼콜, 꺼짐" : "커튼콜"
         // 디자인 가이드의 메뉴 막대용 커튼 그림. 없으면 시스템 기호를 쓴다.
         let image: NSImage?
         if let i = Bundle.main.image(forResource: closed ? "CurtainsClosedTemplate" : "CurtainsOpenTemplate") {
@@ -157,12 +162,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+/// 이미 켜져 있는 커튼콜에게 창을 보여 달라고 보내는 알림
+let showRequest = Notification.Name("local.curtaincall.show")
+
+/// 먼저 켜진 커튼콜이 있는지. 둘이 같이 돌면 나중 것이 원래 밝기를 0%로 덮어쓸 수 있다.
+/// 동시에 켜져도 둘 다 꺼지지 않게, 프로세스가 시작된 시각(같으면 프로세스 번호)이 앞선 쪽만 남긴다.
+/// (실행 파일을 직접 띄우면 NSRunningApplication의 launchDate가 비어 있어서 커널이 적어 둔 시각을 쓴다.)
+@MainActor func olderInstanceRunning() -> Bool {
+    guard let id = Bundle.main.bundleIdentifier else { return false }
+    // 방금 꺼져서 정보를 읽을 수 없는 프로세스는 없는 것으로 본다.
+    func key(_ pid: pid_t) -> (Double, pid_t)? {
+        var info = proc_bsdinfo()
+        let size = Int32(MemoryLayout<proc_bsdinfo>.size)
+        guard proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &info, size) == size else { return nil }
+        return (Double(info.pbi_start_tvsec) + Double(info.pbi_start_tvusec) / 1_000_000, pid)
+    }
+    let me = getpid()
+    guard let mine = key(me) else { return false }
+    return NSRunningApplication.runningApplications(withBundleIdentifier: id).contains {
+        guard $0.processIdentifier != me, !$0.isTerminated, let theirs = key($0.processIdentifier) else { return false }
+        return theirs < mine
+    }
+}
+
 let args = CommandLine.arguments
 if args.contains("--status") {
     func pct(_ v: Float?) -> String { v.map { "\(Int(($0 * 100).rounded()))%" } ?? "없음" }
     print("화면 공유 접속: \(checkConnection().map { $0 ? "있음" : "없음" } ?? "확인 실패")")
     print("현재 밝기: \(pct(BuiltInScreen()?.read()))")
     print("기억 중인 원래 밝기: \(pct(FileStore().load()))")
+    print("덮개: \(lidClosed().map { $0 ? "닫힘" : "열림" } ?? "없음")")
     print("자동 실행: \(SMAppService.mainApp.status == .enabled ? "켜짐" : "꺼짐")")
 } else if args.contains("--restore") {
     // 앱이 꺼진 상태에서 남아 있는 원래 밝기를 되돌린다. 제거할 때 쓴다.
@@ -174,6 +203,11 @@ if args.contains("--status") {
     try? SMAppService.mainApp.unregister()
 } else {
     MainActor.assumeIsolated {
+        if olderInstanceRunning() {
+            DistributedNotificationCenter.default().postNotificationName(showRequest, object: nil, userInfo: nil, deliverImmediately: true)
+            FileHandle.standardError.write(Data("커튼콜이 이미 켜져 있어서 새로 켜지 않았어요.\n".utf8))
+            exit(0)
+        }
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
