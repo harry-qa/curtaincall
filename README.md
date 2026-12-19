@@ -60,7 +60,17 @@ macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
 - 디자인: `DesignAssets/`에 디자인 가이드의 앱 아이콘(`Icons`), 무대 그림(`Stage`), 화면 아이콘(`UI`)이 있어요. 빌드할 때 그대로 앱에 넣어요.
   - `UI`의 아이콘은 SVG 원본을 PDF로 바꿔 넣어요. SVG를 고쳤다면 `swiftc Tools/uiicons/main.swift -o /tmp/uiicons && /tmp/uiicons DesignAssets/UI`로 PDF를 다시 만들어 주세요.
 - `./build.sh <폴더>`: 그 폴더에 커튼콜.app만 만들기 (설치는 안 함)
-- `./dmg.sh <폴더>`: 배포용 DMG 만들기
+- `./dmg.sh <폴더>`: 배포용 DMG와 zip 만들기
+  - 그냥 실행하면 임시 서명만 해요. 받는 사람은 처음 열 때 "확인되지 않은 개발자" 경고를 보게 돼요.
+  - 애플 공증을 받아 경고 없이 열리게 하려면 (Apple Developer Program 가입 필요):
+    1. **Developer ID Application** 인증서를 만들어 키체인에 넣어요. Xcode의 **설정 → 계정 → 인증서 관리 → + → Developer ID Application**에서 만들 수 있어요. 이름은 `security find-identity -v -p codesigning`으로 볼 수 있고, 괄호 안 글자가 팀 ID예요.
+    2. 공증용 계정 정보를 키체인에 한 번 저장해요. 암호는 [appleid.apple.com](https://appleid.apple.com)에서 만든 앱 암호를 물어볼 때 넣어요. (앱 암호는 2단계 인증을 켠 계정에서만 만들 수 있어요.)
+       `xcrun notarytool store-credentials curtaincall --apple-id <애플 계정> --team-id <팀 ID>`
+    3. 인증서 이름과 저장한 이름을 주고 실행해요. 보통 몇 분이면 끝나지만 처음에는 더 오래 걸릴 수 있어요.
+       `CODESIGN_IDENTITY="Developer ID Application: <이름> (<팀 ID>)" NOTARY_PROFILE=curtaincall ./dmg.sh <폴더>`
+  - 공증이나 확인이 중간에 실패하면 `<폴더>`에는 아무 파일도 새로 생기지 않아요.
+  - `CODESIGN_IDENTITY`만 주면 서명만 하고 공증은 받지 않아요. 이때도 받는 사람에게는 경고가 떠요.
+  - `./build.sh`와 `./install.sh`도 `CODESIGN_IDENTITY`를 주면 그 인증서로 서명해요.
 - `./test.sh`: 밝기 판단과 창 상태 판단 시험 (실제 화면은 안 건드려요)
 - `Tools/shots`: 상태별 화면을 그림으로 저장 (실제 밝기는 안 건드려요)
   - `swiftc Sources/*.swift Tools/shots/main.swift -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker Info.plist -o /tmp/shots && /tmp/shots DesignAssets <저장 폴더>`
