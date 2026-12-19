@@ -104,6 +104,25 @@ do { var bad = 0
     }
     check("무작위 2만 번: 끝나면 기억한 밝기로 복구", bad == 0) }
 
+// 창에 보여 줄 상태
+do {
+    func p(supported: Bool = true, previewing: Bool = false, enabled: Bool = true, _ b: Float?, lidOpen: Bool = false, connected: Bool = false, dimmed: Bool = false) -> CurtainCallPhase {
+        decidePhase(supported: supported, previewing: previewing, enabled: enabled, brightness: b, lidOpen: lidOpen, connected: connected, dimmed: dimmed)
+    }
+    check("상태: 접속 없으면 대기", p(0.6) == .watching)
+    check("상태: 접속 중 어두우면 닫힘", p(0, connected: true, dimmed: true) == .closed)
+    check("상태: 자동 밝기가 슬쩍 올린 정도는 닫힘", p(0.05, connected: true, dimmed: true) == .closed)
+    check("상태: 직접 올리면 올림", p(0.4, connected: true, dimmed: true) == .raised && p(0.06, connected: true, dimmed: true) == .raised)
+    check("상태: 아직 못 내렸으면 재시도", p(0.6, connected: true) == .failed)
+    check("상태: 접속 중 덮개가 열렸는데 화면이 없으면 macOS가 끈 것", p(nil, lidOpen: true, connected: true, dimmed: true) == .screenOff)
+    check("상태: 내리기 전에 화면이 꺼져도 macOS가 끈 것", p(nil, lidOpen: true, connected: true) == .screenOff)
+    check("상태: 접속 중 덮개를 닫았으면 화면 없음", p(nil, connected: true, dimmed: true) == .noScreen)
+    check("상태: 접속 없이 화면이 없으면 화면 없음", p(nil, lidOpen: true) == .noScreen)
+    check("상태: 꺼 두면 접속 중이어도 꺼짐", p(enabled: false, nil, lidOpen: true, connected: true) == .off && p(enabled: false, 0.6) == .off)
+    check("상태: 미리 보기가 먼저", p(previewing: true, enabled: false, 0) == .preview && p(previewing: true, nil) == .preview)
+    check("상태: 밝기 조절 불가가 가장 먼저", p(supported: false, previewing: true, nil, lidOpen: true, connected: true) == .unsupported)
+}
+
 check("접속 표시 감지", hasIncomingScreenSharing(assertions: [("powerd", "PreventUserIdleSystemSleep"), ("screensharingd", "PreventSystemSleep")]))
 check("끊긴 뒤 남는 표시는 제외", !hasIncomingScreenSharing(assertions: [("screensharingd", "UserIsActive")]))
 check("다른 프로그램의 표시는 제외", !hasIncomingScreenSharing(assertions: [("backupd", "PreventSystemSleep")]))

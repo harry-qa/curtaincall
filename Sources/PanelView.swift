@@ -27,7 +27,7 @@ struct PanelView: View {
     }
 
     private var phase: AppModel.Phase { model.phase }
-    private var shut: Bool { phase == .closed || phase == .preview }
+    private var shut: Bool { phase == .closed || phase == .screenOff || phase == .preview }
     private var muted: Bool { phase == .off || phase == .noScreen || phase == .unsupported }
     private var canPreview: Bool { phase == .watching || phase == .off }
     // 대비 증가 설정에서는 시스템 글자 색을 쓴다.
@@ -157,7 +157,7 @@ struct PanelView: View {
     private var dot: Color {
         switch phase {
         case .watching: Palette.ready
-        case .closed, .raised, .preview: Palette.tint
+        case .closed, .raised, .screenOff, .preview: Palette.tint
         case .failed, .unsupported: Palette.warning
         case .off, .noScreen: Palette.gray
         }
@@ -166,10 +166,10 @@ struct PanelView: View {
     private var title: String {
         switch phase {
         case .watching: "접속 대기 중"
-        case .closed, .raised: "원격 접속 중"
+        case .closed, .raised, .screenOff: "원격 접속 중"
         case .failed: "밝기 조절 재시도 중"
         case .off: "자동 조절 꺼짐"
-        case .preview: "미리 보는 중"
+        case .preview: "미리보기 중"
         case .noScreen: "내장 화면을 찾을 수 없어요"
         case .unsupported: "밝기 조절 불가"
         }
@@ -177,10 +177,11 @@ struct PanelView: View {
 
     private var detail: String {
         switch phase {
-        case .watching: "원격으로 들어오면 커튼이 닫히고 밝기를 0% 낮춥니다."
+        case .watching: "원격으로 들어오면 커튼이 닫히고 밝기를 0%로 낮춥니다."
         case .closed: "접속이 끝나면 화면 밝기가 \(model.original.map { "\(Int(($0 * 100).rounded()))%로" } ?? "원래 밝기로") 돌아와요."
         case .raised: "직접 조절한 밝기를 유지하고 있어요."
         case .failed: "화면을 어둡게 하지 못했어요. 다시 시도하고 있어요."
+        case .screenOff: "macOS가 내장 화면을 꺼 뒀어요.\n접속이 끝나면 화면 밝기가 \(model.original.map { "\(Int(($0 * 100).rounded()))%로" } ?? "원래 밝기로") 돌아와요."
         case .off: "원격으로 접속해도 화면 밝기를 유지해요."
         case .preview: "잠시 후 원래 밝기로 돌아와요."
         case .noScreen: "MacBook 덮개를 열면 밝기를 다시 확인해요."
@@ -217,7 +218,7 @@ struct PanelView: View {
             TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
                 Text("\(max(1, Int(until.timeIntervalSince(ctx.date).rounded(.up))))초").modifier(TimerFont())
             }
-        } else if [.closed, .raised, .failed].contains(phase), let since = model.since {
+        } else if [.closed, .raised, .failed, .screenOff].contains(phase), let since = model.since {
             TimelineView(.periodic(from: .now, by: 1)) { ctx in
                 Text(Self.elapsed(ctx.date.timeIntervalSince(since))).modifier(TimerFont())
             }
@@ -238,7 +239,7 @@ struct PanelView: View {
                       disabled: phase == .unsupported || phase == .preview, separator: false)
             SwitchRow(icon: "Power", title: "로그인 시 자동 실행", dim: dim,
                       isOn: .init(get: { model.opensAtLogin }, set: { model.setOpensAtLogin($0) }))
-            if let p = model.loginProblem {
+            if let p = model.loginProblem ?? model.loginHint {
                 Text(p).font(.system(size: 12)).foregroundStyle(dim)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)

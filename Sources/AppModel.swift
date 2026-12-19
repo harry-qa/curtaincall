@@ -9,16 +9,7 @@ struct Visit: Codable, Equatable {
 
 @MainActor
 final class AppModel: ObservableObject {
-    enum Phase: Equatable {
-        case off            // 자동 끄기를 꺼 둠
-        case watching       // 접속을 기다리는 중
-        case closed         // 접속 중, 화면을 어둡게 함
-        case raised         // 접속 중, 누가 밝기를 직접 올림
-        case failed         // 접속 중인데 아직 어둡게 하지 못함
-        case preview        // 미리 보기 중
-        case noScreen       // 내장 화면이 없음 (덮개를 닫은 상태 등)
-        case unsupported    // 밝기를 조절할 수 없는 macOS
-    }
+    typealias Phase = CurtainCallPhase
 
     @Published private(set) var phase: Phase = .watching
     @Published private(set) var brightness: Float?
@@ -27,6 +18,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var visits: [Visit] = []
     @Published private(set) var opensAtLogin = false
     @Published private(set) var loginProblem: String?
+    /// 처음 열었을 때만 보여 주는 자동 실행 안내. 스위치를 한 번 누르면 사라진다.
+    @Published private(set) var loginHint: String?
     @Published private(set) var enabled = true
     /// 미리 보기가 끝나는 시각. 화면에 남은 초를 보여 줄 때만 쓴다.
     @Published private(set) var previewUntil: Date?
@@ -49,7 +42,7 @@ final class AppModel: ObservableObject {
     }
 
     /// 화면 시안을 찍을 때 쓰는, 아무것도 조절하지 않는 모델
-    init(sample phase: Phase, brightness: Float?, original: Float? = nil, since: Date? = nil, visits: [Visit] = [], opensAtLogin: Bool = true, loginProblem: String? = nil) {
+    init(sample phase: Phase, brightness: Float?, original: Float? = nil, since: Date? = nil, visits: [Visit] = [], opensAtLogin: Bool = true, loginProblem: String? = nil, loginHint: String? = nil) {
         screen = nil
         dimmer = nil
         isSample = true
@@ -61,6 +54,7 @@ final class AppModel: ObservableObject {
         enabled = phase != .off
         self.opensAtLogin = opensAtLogin
         self.loginProblem = loginProblem
+        self.loginHint = loginHint
         if phase == .preview { previewUntil = Date() + 3 }
     }
 
@@ -128,12 +122,18 @@ final class AppModel: ObservableObject {
         dimmer?.restore()
     }
 
+    /// 처음 열었을 때: 자동 실행을 대신 켜지 않고, 켤 수 있다는 것만 알린다.
+    func showLoginHint() {
+        if !opensAtLogin { loginHint = "켜 두면 Mac에 로그인할 때 커튼콜이 함께 시작돼요." }
+    }
+
     func setOpensAtLogin(_ on: Bool) {
+        loginHint = nil
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             loginProblem = nil
         } catch {
-            loginProblem = "설정하지 못했어요. 시스템 설정의 로그인 항목에서 바꿔 주세요."
+            loginProblem = "설정하지 못했어요.\n시스템 설정의 로그인 항목에서 바꿔 주세요."
         }
         refreshLoginItem()
     }
@@ -163,13 +163,10 @@ final class AppModel: ObservableObject {
 
     private func refresh() {
         let b = screen?.read()
-        let next: Phase
-        if screen == nil { next = .unsupported }
-        else if previewing { next = .preview }
-        else if !enabled { next = .off }
-        else if b == nil { next = .noScreen }
-        else if since != nil { next = dimmer?.dimmed != true ? .failed : (b ?? 0) <= Dimmer.drift ? .closed : .raised }
-        else { next = .watching }
+        // 덮개 상태는 내장 화면이 안 보이는 접속 중에만 필요하다.
+        let lidOpen = b == nil && since != nil && lidClosed() == false
+        let next = decidePhase(supported: screen != nil, previewing: previewing, enabled: enabled, brightness: b,
+                               lidOpen: lidOpen, connected: since != nil, dimmed: dimmer?.dimmed == true)
         // 값이 그대로면 화면을 다시 그리지 않는다.
         if phase != next { phase = next }
         if brightness != b { brightness = b }
