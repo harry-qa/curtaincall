@@ -1,0 +1,41 @@
+---
+// 앱의 커튼 무대(Sources/Stage.swift)를 같은 그림, 같은 커튼 곡선으로 옮겼다.
+// 커튼이 닫히는 정도(shut)는 scripts/demo.ts가 바꾼다.
+interface Props {
+  brightness: number;
+}
+const { brightness } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const s = `${base}stage/`;
+// DrapeEdge.points (0~100) → 0~1
+const edge = [
+  [0, 0], [100, 0], [97, 10], [93, 20], [87, 30], [80, 40], [71, 50],
+  [60, 60], [48, 68], [56, 75], [64, 84], [70, 92], [75, 100], [0, 100],
+].map(([x, y]) => `${x / 100},${y / 100}`).join(' ');
+---
+<div class="stage" data-stage>
+  <svg viewBox="0 0 320 128" preserveAspectRatio="none" role="img" aria-label="커튼콜 무대. 접속하면 커튼이 닫혀요.">
+    <defs>
+      <clipPath id="drape-edge" clipPathUnits="objectBoundingBox">
+        <polygon points={edge} data-edge />
+      </clipPath>
+      <pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse">
+        <image href={`${s}Grain.png`} width="36" height="36" />
+      </pattern>
+    </defs>
+    <rect width="320" height="128" fill="#19194C" />
+    <image class="horizon" href={`${s}Horizon.svg`} width="320" height="128" preserveAspectRatio="none" />
+    <g class="drape left" data-drape="left" transform="scale(0.47 1)">
+      <image href={`${s}Drape.svg`} width="160.5" height="128" preserveAspectRatio="none" clip-path="url(#drape-edge)" />
+    </g>
+    <g class="drape right" data-drape="right" transform="translate(320 0) scale(-0.47 1)">
+      <image href={`${s}Drape.svg`} width="160.5" height="128" preserveAspectRatio="none" clip-path="url(#drape-edge)" />
+    </g>
+    <image class="moon" href={`${s}Moonlight.svg`} width="320" height="128" preserveAspectRatio="none" />
+    <rect width="320" height="128" fill="url(#grain)" opacity=".06" />
+  </svg>
+  <p class="bubble" data-bubble>
+    <i class="icon" aria-hidden="true" style={`--icon:url(${s}Sun.svg);width:16px;height:16px`}></i>
+    <span class="sr-only">화면 밝기 </span><span data-brightness>{brightness}%</span>
+  </p>
+</div>

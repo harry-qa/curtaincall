@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T03:25:03.836Z",
+  "title": "Design System: 커튼콜 (CurtainCall)",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "밤 (Night)",
+        "purpose": "페이지 바탕, theme-color",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.005 285)",
+          "oklch(25% 0.015 285)",
+          "oklch(37% 0.027 285)",
+          "oklch(49% 0.030 285)",
+          "oklch(61% 0.030 285)",
+          "oklch(73% 0.027 285)",
+          "oklch(85% 0.015 285)",
+          "oklch(95% 0.005 285)"
+        ]
+      },
+      "night-deep": {
+        "role": "neutral",
+        "displayName": "깊은 밤",
+        "purpose": "터미널 명령 상자 안쪽",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.005 285)",
+          "oklch(25% 0.015 285)",
+          "oklch(37% 0.027 285)",
+          "oklch(49% 0.030 285)",
+          "oklch(61% 0.030 285)",
+          "oklch(73% 0.027 285)",
+          "oklch(85% 0.015 285)",
+          "oklch(95% 0.005 285)"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "무대 남색",
+        "purpose": "무대 그림 뒤 바탕",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.020 278)",
+          "oklch(25% 0.060 278)",
+          "oklch(37% 0.108 278)",
+          "oklch(49% 0.120 278)",
+          "oklch(61% 0.120 278)",
+          "oklch(73% 0.108 278)",
+          "oklch(85% 0.060 278)",
+          "oklch(95% 0.020 278)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "창 회색 남",
+        "purpose": "앱 창 패널(96% 불투명으로 사용)",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.005 285)",
+          "oklch(25% 0.015 285)",
+          "oklch(37% 0.027 285)",
+          "oklch(49% 0.030 285)",
+          "oklch(61% 0.030 285)",
+          "oklch(73% 0.027 285)",
+          "oklch(85% 0.015 285)",
+          "oklch(95% 0.005 285)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "잉크",
+        "purpose": "본문·제목 글자",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.003 290)",
+          "oklch(25% 0.010 290)",
+          "oklch(37% 0.018 290)",
+          "oklch(49% 0.020 290)",
+          "oklch(61% 0.020 290)",
+          "oklch(73% 0.018 290)",
+          "oklch(85% 0.010 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "흐린 잉크",
+        "purpose": "설명·보조 글, 메타, 바닥글",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.003 285)",
+          "oklch(25% 0.010 285)",
+          "oklch(37% 0.018 285)",
+          "oklch(49% 0.020 285)",
+          "oklch(61% 0.020 285)",
+          "oklch(73% 0.018 285)",
+          "oklch(85% 0.010 285)",
+          "oklch(95% 0.003 285)"
+        ]
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "라벤더 빛 (Lavender Glow)",
+        "purpose": "링크, 초점, 시연 버튼, 숫자 강조, 단계 번호",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.017 287)",
+          "oklch(25% 0.050 287)",
+          "oklch(37% 0.090 287)",
+          "oklch(49% 0.100 287)",
+          "oklch(61% 0.100 287)",
+          "oklch(73% 0.090 287)",
+          "oklch(85% 0.050 287)",
+          "oklch(95% 0.017 287)"
+        ]
+      },
+      "control": {
+        "role": "primary",
+        "displayName": "커튼 보라 (Curtain Violet)",
+        "purpose": "주 버튼, 스위치 켜짐, 선택 색",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.033 285)",
+          "oklch(25% 0.100 285)",
+          "oklch(37% 0.180 285)",
+          "oklch(49% 0.200 285)",
+          "oklch(61% 0.200 285)",
+          "oklch(73% 0.180 285)",
+          "oklch(85% 0.100 285)",
+          "oklch(95% 0.033 285)"
+        ]
+      },
+      "control-press": {
+        "role": "primary",
+        "displayName": "눌린 커튼 보라",
+        "purpose": "주 버튼 누름",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.033 283)",
+          "oklch(25% 0.100 283)",
+          "oklch(37% 0.180 283)",
+          "oklch(49% 0.200 283)",
+          "oklch(61% 0.200 283)",
+          "oklch(73% 0.180 283)",
+          "oklch(85% 0.100 283)",
+          "oklch(95% 0.033 283)"
+        ]
+      },
+      "ready": {
+        "role": "secondary",
+        "displayName": "대기 초록 (Ready Green)",
+        "purpose": "상태 점 대기 중에만",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.022 165)",
+          "oklch(25% 0.065 165)",
+          "oklch(37% 0.117 165)",
+          "oklch(49% 0.130 165)",
+          "oklch(61% 0.130 165)",
+          "oklch(73% 0.117 165)",
+          "oklch(85% 0.065 165)",
+          "oklch(95% 0.022 165)"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "촛불 노랑 (Candle Sun)",
+        "purpose": "터미널 명령 글자에만",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.017 80)",
+          "oklch(25% 0.050 80)",
+          "oklch(37% 0.090 80)",
+          "oklch(49% 0.100 80)",
+          "oklch(61% 0.100 80)",
+          "oklch(73% 0.090 80)",
+          "oklch(85% 0.050 80)",
+          "oklch(95% 0.017 80)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "선",
+        "purpose": "구역 구분선, 카드·목록 테두리",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.003 290)",
+          "oklch(25% 0.010 290)",
+          "oklch(37% 0.018 290)",
+          "oklch(49% 0.020 290)",
+          "oklch(61% 0.020 290)",
+          "oklch(73% 0.018 290)",
+          "oklch(85% 0.010 290)",
+          "oklch(95% 0.003 290)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "카드 겹",
+        "purpose": "메모 상자, 목록, 터미널 바탕",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.000 290)",
+          "oklch(25% 0.000 290)",
+          "oklch(37% 0.000 290)",
+          "oklch(49% 0.000 290)",
+          "oklch(61% 0.000 290)",
+          "oklch(73% 0.000 290)",
+          "oklch(85% 0.000 290)",
+          "oklch(95% 0.000 290)"
+        ]
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "칩 겹",
+        "purpose": "코드 배경, 원형 더보기 버튼",
+        "source": "Sources/Theme.swift Palette (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.000 290)",
+          "oklch(25% 0.000 290)",
+          "oklch(37% 0.000 290)",
+          "oklch(49% 0.000 290)",
+          "oklch(61% 0.000 290)",
+          "oklch(73% 0.000 290)",
+          "oklch(85% 0.000 290)",
+          "oklch(95% 0.000 290)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "첫 화면 제목 하나."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "구역 제목. 마무리 제목은 clamp(34px, 4vw, 52px)."
+      },
+      "script-line": {
+        "displayName": "Script line",
+        "purpose": "\"이럴 때 필요해요\" 장면 문장."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "첫 화면 설명, 최대 30em, 모바일 17px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "본문, 모바일 16px. word-break: keep-all."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "주 버튼 글자(700), 설치 단계 제목(600), 알아 두세요 항목(800)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "장 번호, 메타, 그림 설명."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "파일 이름·명령에만, 줄바꿈 없음."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stage",
+        "value": "0 40px 80px -40px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06)",
+        "purpose": "무대 하나에만."
+      },
+      {
+        "name": "panel",
+        "value": "0 24px 48px -20px rgb(0 0 0 / 0.75)",
+        "purpose": "앱 창 패널."
+      },
+      {
+        "name": "violet-glow",
+        "value": "0 10px 28px -12px rgb(133 115 255 / 0.9)",
+        "purpose": "주 버튼."
+      },
+      {
+        "name": "shot",
+        "value": "drop-shadow(0 18px 30px rgb(0 0 0 / 0.45))",
+        "purpose": "실제 앱 화면 캡처 (filter)."
+      },
+      {
+        "name": "drape",
+        "value": "drop-shadow(1.2px 0.4px 0.8px rgb(34 19 62 / 0.31))",
+        "purpose": "무대 커튼 가장자리 (filter, 앱과 동일)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.78, 0.2, 1)",
+        "purpose": "앱 timingCurve와 같은 곡선. 버튼 상태 변화와 커튼 모두."
+      },
+      {
+        "name": "button",
+        "value": "160ms",
+        "purpose": "버튼 배경·위치·그림자 변화."
+      },
+      {
+        "name": "curtain-close",
+        "value": "920ms",
+        "purpose": "커튼 닫힘/열림과 밝기 숫자 변화 (앱 duration 0.92)."
+      },
+      {
+        "name": "detect",
+        "value": "1200ms",
+        "purpose": "시연에서 접속을 알아채기까지 기다리는 시간."
+      },
+      {
+        "name": "moon-in",
+        "value": "550ms ease-in-out 380ms delay",
+        "purpose": "커튼이 닫힌 뒤 늦게 뜨는 달."
+      },
+      {
+        "name": "moon-out",
+        "value": "180ms ease-in-out",
+        "purpose": "커튼이 열릴 때 달이 사라짐."
+      },
+      {
+        "name": "status-dot",
+        "value": "300ms",
+        "purpose": "상태 점 색 변화."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "instant",
+        "purpose": "prefers-reduced-motion: reduce에서 커튼·달·스크롤 즉시."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1080px",
+        "purpose": "두 칸 구성이 한 칸으로."
+      },
+      {
+        "name": "phone",
+        "value": "720px",
+        "purpose": "본문 16px, 구역 여백 80px, 시연 버튼을 창보다 먼저."
+      }
+    ],
+    "lineBreakChecks": [
+      "320px",
+      "360px",
+      "390px",
+      "768px",
+      "1024px",
+      "1440px"
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "\"macOS용 받기\" 전용 주 버튼. 첫 화면과 마무리에만.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">macOS용 받기</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:14px;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;font-size:19px;font-weight:700;text-decoration:none;color:#fff;background:#8573ff;border:0;box-shadow:0 10px 28px -12px rgb(133 115 255 / 0.9);transition:background-color 160ms cubic-bezier(0.2,0.78,0.2,1),transform 160ms cubic-bezier(0.2,0.78,0.2,1)}.ds-btn-primary:hover{background:#937fff;transform:translateY(-1px)}.ds-btn-primary:active{background:#6f5cf0;transform:translateY(0)}.ds-btn-primary:focus-visible{outline:2px solid #c0b7ff;outline-offset:3px}"
+    },
+    {
+      "name": "Demo Button",
+      "kind": "button",
+      "refersTo": "button-demo",
+      "description": "시연을 움직이는 보조 버튼. 테두리만.",
+      "html": "<button class=\"ds-btn-demo\" type=\"button\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 2.5v11l9-5.5z\" fill=\"currentColor\"/></svg>폰으로 접속해 보기</button>",
+      "css": ".ds-btn-demo{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:0 30px;border-radius:14px;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;font-size:16px;font-weight:700;color:#c0b7ff;background:transparent;border:1.5px solid rgb(192 183 255 / 0.55);cursor:pointer;transition:background-color 160ms cubic-bezier(0.2,0.78,0.2,1)}.ds-btn-demo:hover{background:rgb(192 183 255 / 0.08);border-color:#c0b7ff}.ds-btn-demo:focus-visible{outline:2px solid #c0b7ff;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "앱 아이콘 + 이름, 오른쪽 흐린 링크 두 개.",
+      "html": "<header class=\"ds-top\"><span class=\"ds-brand\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 28 28\" aria-hidden=\"true\"><rect width=\"28\" height=\"28\" rx=\"7\" fill=\"#19194c\"/><path d=\"M4 4h9c-1 8-3 14-6 20H4z M24 4h-9c1 8 3 14 6 20h3z\" fill=\"#8573ff\"/></svg>커튼콜</span><nav><a href=\"#\">설치 방법</a><a href=\"#\">GitHub</a></nav></header>",
+      "css": ".ds-top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:#1d1d2e}.ds-brand{display:flex;align-items:center;gap:10px;color:#f7f6ff;font-weight:700;font-size:18px}.ds-top nav{display:flex;gap:26px;font-size:15px;font-weight:500}.ds-top nav a{color:#b9b9ca;text-decoration:none}.ds-top nav a:hover{color:#f7f6ff}.ds-top nav a:focus-visible{outline:2px solid #c0b7ff;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "App Panel",
+      "kind": "card",
+      "refersTo": "app-panel",
+      "description": "앱 메뉴 막대 창을 옮긴 패널. 상태 점과 앱 문구 그대로.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-status\"><i class=\"ds-dot\"></i>접속 대기 중</p><p class=\"ds-detail\">원격으로 들어오면 커튼이 닫히고 밝기를 0%로 낮춥니다.</p><ul class=\"ds-rows\"><li>접속 시 화면 어둡게<i class=\"ds-switch\"></i></li><li>로그인 시 자동 실행<i class=\"ds-switch\"></i></li></ul></div>",
+      "css": ".ds-panel{max-width:360px;padding:16px 18px 6px;border-radius:24px;background:rgb(38 38 57 / 0.96);border:1px solid rgb(255 255 255 / 0.16);box-shadow:0 24px 48px -20px rgb(0 0 0 / 0.75);color:#f7f6ff;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;word-break:keep-all}.ds-status{display:flex;align-items:center;gap:10px;margin:0;padding-top:4px;font-size:20px;font-weight:800}.ds-dot{width:8px;height:8px;border-radius:50%;background:#47dcaa;box-shadow:0 0 0 4px rgb(71 220 170 / 0.13)}.ds-detail{margin:4px 0 12px;font-size:14px;line-height:1.6;color:#b9b9ca}.ds-rows{list-style:none;padding:0;margin:0 0 12px;border-radius:15px;background:rgb(255 255 255 / 0.047);border:1px solid rgb(238 234 255 / 0.114)}.ds-rows li{display:flex;align-items:center;min-height:46px;padding:0 14px;font-size:14px;font-weight:500}.ds-rows li+li{border-top:1px solid rgb(238 234 255 / 0.114)}.ds-switch{margin-left:auto;width:34px;height:20px;border-radius:10px;background:#8573ff;position:relative}.ds-switch::after{content:'';position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff}"
+    },
+    {
+      "name": "Note Card",
+      "kind": "card",
+      "refersTo": "note-card",
+      "description": "평평한 메모 상자. 굵은 말은 줄바꿈 없이.",
+      "html": "<p class=\"ds-note\"><span class=\"ds-ph\">다른 Mac에서 화면 공유</span> <span class=\"ds-ph\"><b>고성능</b> 모드로 들어오면</span> <span class=\"ds-ph\">macOS가 내장 화면을 직접 꺼요.</span></p>",
+      "css": ".ds-note{max-width:34em;padding:18px 20px;border-radius:16px;background:rgb(255 255 255 / 0.047);border:1px solid rgb(238 234 255 / 0.114);font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;font-size:15px;line-height:1.7;color:#b9b9ca;word-break:keep-all;text-wrap:pretty}.ds-note b{color:#f7f6ff;white-space:nowrap}.ds-ph{display:inline-block}"
+    },
+    {
+      "name": "Install Step",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "라벤더 원 번호 + 단계 제목, 위쪽 선.",
+      "html": "<ol class=\"ds-steps\"><li><h3>커튼 아이콘을 눌러 창을 열고 <b>로그인 시 자동 실행</b>을 켜 주세요.</h3><p>처음에는 꺼져 있어요.</p></li></ol>",
+      "css": ".ds-steps{list-style:none;padding:0;margin:0;counter-reset:s;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;color:#f7f6ff;word-break:keep-all}.ds-steps li{position:relative;padding:28px 0 32px 64px;border-top:1px solid rgb(238 234 255 / 0.114)}.ds-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:26px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-family:'Gowun Batang',serif;font-size:20px;color:#1d1d2e;background:#c0b7ff}.ds-steps h3{margin:0;font-size:19px;font-weight:600;line-height:1.6}.ds-steps b{color:#fff;font-weight:800;white-space:nowrap}.ds-steps p{margin:8px 0 0;font-size:15px;color:#b9b9ca}"
+    },
+    {
+      "name": "Brightness Bubble",
+      "kind": "chip",
+      "description": "무대 위 흐린 유리 밝기 말풍선, 숫자는 tabular.",
+      "html": "<p class=\"ds-bubble\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"3.5\" fill=\"currentColor\"/></svg>68%</p>",
+      "css": ".ds-bubble{display:inline-flex;align-items:center;gap:6px;height:34px;margin:0;padding:0 13px;border-radius:17px;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;background:rgb(22 21 52 / 0.55);border:1px solid rgb(255 255 255 / 0.19);backdrop-filter:blur(8px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "막이 내린 밤의 무대",
+    "overview": "이 사이트는 새 세계를 만들지 않고 macOS 앱의 세계를 그대로 빌려 와요. 색은 `Sources/Theme.swift` Palette의 어두운 쪽, 무대 그림은 `Sources/Stage.swift`와 `DesignAssets/Stage/`의 노을 호수(Horizon), 보라 벨벳 커튼(Drape), 닫히면 뜨는 달(Moonlight), 필름 결(Grain)이에요. 앱이 바뀌면 사이트가 따라가고, 그 반대는 없어요.\n\n화면은 어두운 밤 하나에 보라 빛이 오른쪽 위에서 은은하게 번지는(`radial-gradient`, control 16%) 단일 바탕이에요. 그 위에 넓은 무대와 앱 창을 그대로 옮긴 패널이 놓이고, 제목은 고운바탕의 붓 맛, 본문은 Pretendard로 조용하게 읽혀요. 구역은 얇은 밝은 선(line) 하나로만 나눠요.\n\n말투는 해요체, 쉬운 말이에요. 줄바꿈은 문장·구절 단위로만 일어나야 하고, 이건 장식이 아니라 이 시스템의 타이포그래피 규칙이에요.",
+    "keyCharacteristics": [
+      "앱 Palette 어두운 쪽을 그대로 쓰는 밤 배경, 보라 강조 하나",
+      "고운바탕 700 제목 + Pretendard 본문",
+      "앱 무대·앱 창을 그대로 옮긴 시그니처 시연",
+      "구절 단위 줄바꿈(`.ph`, `.nw`, `keep-all`, `text-wrap: pretty`)",
+      "그림은 앱의 기존 그림과 실제 앱 화면 캡처만"
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Palette Rule",
+        "body": "새 색을 만들지 않아요. 필요한 색은 먼저 `Sources/Theme.swift` Palette 어두운 쪽에서 찾고, 거기 없으면 앱에도 없는 색이에요.",
+        "section": "colors"
+      },
+      {
+        "name": "The Large-Text Contrast Rule",
+        "body": "흰 글자 + control 배경의 대비는 약 3.6:1이라 큰 글씨 기준만 통과해요. 그래서 주 버튼 글자는 반드시 19px 굵게(700) 이상이에요. 작은 글씨를 control 위에 올리지 않아요.",
+        "section": "colors"
+      },
+      {
+        "name": "The Phrase Break Rule",
+        "body": "한국어 글은 문장·구절 경계에서만 줄이 바뀌어야 해요. 구절은 inline-block `.ph` 묶음으로 감싸고(필요하면 겹쳐서 위계를 줘요), 굵은 말+조사와 코드는 `.nw`/`white-space: nowrap`으로 붙여요. 바탕에는 `word-break: keep-all`, 문단에는 `text-wrap: pretty`, 제목에는 `text-wrap: balance`. 글을 바꾸면 320/360/390/768/1024/1440px에서 줄바꿈을 직접 확인해요.",
+        "section": "typography"
+      },
+      {
+        "name": "The 해요체 Rule",
+        "body": "모든 문구는 해요체예요. 합니다체로 바꾸지 않아요. 예외는 앱 문구를 그대로 옮긴 곳뿐이에요(시연 창의 \"…0%로 낮춥니다.\" 같은 앱 상태 문장).",
+        "section": "typography"
+      },
+      {
+        "name": "The Only-Props-Float Rule",
+        "body": "그림자는 무대·앱 창·주 버튼·앱 캡처처럼 \"무대 위 물건\"에만 줘요. 글 상자와 목록은 평평하게 둬요.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 색·그림·움직임을 앱(`Sources/Theme.swift`, `Sources/Stage.swift`, `DesignAssets/`)에서 그대로 가져와요.",
+      "Do 그림은 앱의 기존 그림과 `Tools/shots`로 찍은 실제 앱 화면만 써요. 예시 데이터가 들어 있으면 그림 설명에 밝혀요.",
+      "Do 한국어 글은 `.ph` 구절 묶음, `.nw` 붙임, `keep-all`, `text-wrap: pretty`로 구절 단위 줄바꿈을 지키고 320/360/390/768/1024/1440px에서 확인해요.",
+      "Do 주 버튼 글자는 19px 700 이상으로 둬요(흰 글자 / control 대비 큰 글씨 기준).",
+      "Do 움직임 줄이기 설정에서는 커튼·달·부드러운 스크롤을 모두 즉시로 바꿔요."
+    ],
+    "donts": [
+      "Don't 문구를 합니다체로 바꾸지 마세요. 앱 문구를 그대로 인용한 곳만 예외예요.",
+      "Don't 생성한 그림, 만든 맥북 사진, 꾸민 설치 화면 캡처를 넣지 마세요.",
+      "Don't 단어 중간이나 굵은 말과 조사 사이에서 줄이 바뀌게 두지 마세요.",
+      "Don't 커튼 곡선(`DrapeEdge`)과 시간(920ms, 달 380ms 지연)을 앱과 다르게 바꾸지 마세요.",
+      "Don't Palette에 없는 새 강조색을 들이지 마세요."
+    ]
+  }
+}

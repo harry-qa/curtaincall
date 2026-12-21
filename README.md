@@ -4,6 +4,8 @@
 
 macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
 
+소개 페이지: https://harry-qa.github.io/curtaincall/ (커튼이 닫히는 모습을 직접 눌러 볼 수 있어요)
+
 ## 설치
 ### 방법 1: 내려받은 앱 쓰기
 1. [릴리스](https://github.com/harry-qa/curtaincall/releases/latest)에서 `CurtainCall-1.1.2.dmg`를 받아 열고, **커튼콜**을 **응용 프로그램** 폴더 바로가기로 끌어다 놓아요. (zip 파일도 있어요.)
@@ -76,5 +78,14 @@ macOS 14 이상, Apple 칩·Intel 맥 모두에서 돌아가요.
   - `swiftc Sources/*.swift Tools/shots/main.swift -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker Info.plist -o /tmp/shots && /tmp/shots DesignAssets <저장 폴더>`
   - 이름을 하나 더 주면 그 상태만 찍어요. `anim`을 주면 커튼이 닫히고 열리는 모습을 시간대별로 찍어요.
   - 바탕화면 뒤에 창을 띄워 화면 캡처로 찍어서, 터미널에 화면 기록 권한이 있어야 해요.
+- `site/`: 소개 페이지 (Astro). 앱의 무대 그림과 실제 앱 화면을 써요.
+  - 미리 보기: `cd site && npm install && npm run dev` 후 http://localhost:4321/curtaincall/
+  - 버전 숫자는 `Info.plist`에서 읽어요. 앱 화면 그림(`site/public/shots/`)은 `Tools/shots`로 찍어 webp로 바꿔 넣어요.
+  - `main`에 `site/`가 바뀌어 올라가면 `.github/workflows/pages.yml`이 GitHub Pages에 올려요. (저장소 Settings → Pages → Source를 **GitHub Actions**로 한 번 바꿔 둬야 해요.)
 - 상태 보기: `/Applications/커튼콜.app/Contents/MacOS/CurtainCall --status`
 - 기록 보기: `log show --last 1h --predicate 'subsystem == "local.curtaincall"'`
+
+## 라이선스
+[커튼콜 무료 이용 약관](LICENSE)을 따라요. 오픈소스 라이선스가 아니에요.
+- 누구나 무료로 받아 쓸 수 있어요. 회사 맥에서 업무용으로 써도 돼요. 공식 릴리스 파일을 그대로 다른 사람에게 전해도 돼요.
+- 소스는 읽고 자기 맥에 직접 빌드해 쓸 수 있어요. 하지만 고친 버전을 배포하거나, 팔거나, 코드를 다른 소프트웨어에 가져다 쓰면 안 돼요.

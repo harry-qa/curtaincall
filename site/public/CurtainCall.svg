@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<path id="tile" d="M512 100H650C746 100 800 105 850 146S924 241 924 374V650C924 765 910 810 867 856S770 924 650 924H374C254 924 200 902 157 856S100 765 100 650V374C100 241 124 187 174 146S278 100 374 100Z"/>
+<clipPath id="cut"><use href="#tile"/></clipPath>
+<linearGradient id="tileColor" x1=".14" y1="0" x2=".75" y2=".94">
+<stop stop-color="#a099ff"/><stop offset=".28" stop-color="#8270fa"/><stop offset=".65" stop-color="#5945de"/><stop offset="1" stop-color="#34218f"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset=".51" stop-color="#f7f6ff"/><stop offset="1" stop-color="#d3cfff"/></linearGradient>
+<linearGradient id="sky" x1=".25" y1="0" x2=".8" y2="1"><stop stop-color="#181345"/><stop offset=".44" stop-color="#252063"/><stop offset="1" stop-color="#4e3abc"/></linearGradient>
+<linearGradient id="luna" x1=".45" y1=".15" x2=".65" y2=".98"><stop stop-color="#fffbd4"/><stop offset=".52" stop-color="#ffdf94"/><stop offset="1" stop-color="#ffa16a"/></linearGradient>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".64"/><stop offset=".62" stop-color="#e2c6ff" stop-opacity=".1"/><stop offset="1" stop-color="#20165b" stop-opacity=".55"/></linearGradient>
+<filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="bloom" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+<path id="moon" d="M523 340A141 141 0 1 0 628 526Q630 518 622 520C513 543 454 433 526 347Q530 339 523 340Z"/>
+<path id="spark" d="M0-48Q6-7 43 0Q6 7 0 48Q-6 7-43 0Q-6-7 0-48"/>
+<g id="monitor"><path d="M451 656H573L590 747H434Z"/><rect x="356" y="731" width="312" height="48" rx="24"/><rect x="199" y="253" width="626" height="450" rx="84"/></g>
+</defs>
+<use href="#tile" fill="#100942" opacity=".36" transform="translate(0 19)" filter="url(#shadow)"/>
+<g clip-path="url(#cut)">
+<use href="#tile" fill="url(#tileColor)"/>
+<use href="#monitor" transform="translate(0 20)" fill="#1e145d" filter="url(#shadow)" opacity=".62"/>
+<use href="#monitor" fill="#aca4fa" transform="translate(0 6)"/>
+<use href="#monitor" fill="url(#rim)"/>
+<rect x="247" y="301" width="530" height="354" rx="42" fill="url(#sky)"/>
+<use href="#moon" fill="#ffb574" opacity=".32" filter="url(#bloom)"/>
+<use href="#moon" fill="url(#luna)"/>
+<use href="#spark" transform="translate(608 415) scale(1.13)" fill="#fff6c4"/>
+<use href="#spark" transform="translate(676 367) scale(.43)" fill="#eee8ff"/>
+<use href="#tile" stroke="url(#edge)" stroke-width="13" fill="none"/>
+</g></svg>

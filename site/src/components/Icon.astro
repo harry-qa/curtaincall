@@ -1,0 +1,14 @@
+---
+// 앱 디자인 가이드의 화면 아이콘(DesignAssets/UI)을 글자 색으로 칠해 쓴다.
+interface Props {
+  name: string;
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<i
+  class="icon"
+  aria-hidden="true"
+  style={`--icon:url(${base}stage/${name}.svg);width:${size}px;height:${size}px`}
+></i>

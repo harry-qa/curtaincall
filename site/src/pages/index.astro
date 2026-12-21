@@ -1,0 +1,173 @@
+---
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+import Icon from '../components/Icon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const repo = 'https://github.com/harry-qa/curtaincall';
+const download = `${repo}/releases/latest`;
+// 버전은 앱의 Info.plist에서 읽는다(site/에서 빌드한다고 본다). 릴리스 때 페이지를 따로 고치지 않아도 된다.
+const plist = readFileSync(resolve(process.cwd(), '../Info.plist'), 'utf8');
+const version = plist.match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/)?.[1];
+if (!version) throw new Error('Info.plist에서 버전을 찾지 못했어요.');
+---
+<Base
+  title="커튼콜 — 원격으로 들어가면, 맥북 화면에 커튼을"
+  description="맥 기본 화면 공유로 접속하면 맥북 내장 화면 밝기를 0%로 낮추고, 접속이 끝나면 원래 밝기로 돌려놓는 무료 메뉴 막대 앱이에요."
+>
+  <header class="top wrap">
+    <a class="brand" href={base} aria-label="커튼콜 처음으로">
+      <img src={`${base}CurtainCall.svg`} alt="" width="36" height="36" />
+      <span>커튼콜</span>
+    </a>
+    <nav aria-label="페이지 안 이동">
+      <a href="#install">설치 방법</a>
+      <a href={repo}>GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="pitch">
+        <h1 id="hero-title"><span>원격으로 들어가면,</span> <span>맥북 화면에 커튼을.</span></h1>
+        <p class="lead">
+          <span class="ph">맥 기본 화면 공유로</span> <span class="ph">이 맥북에 접속하는 순간</span> <span class="ph">내장 화면 밝기를 0%로 낮추고,</span> <span class="ph">접속이 끝나면 원래 밝기로 돌려놓아요.</span> <span class="ph">켜 두기만 하면 돼요.</span>
+        </p>
+        <div class="get">
+          <a class="btn primary" href={download}>
+            macOS용 받기
+          </a>
+          <p class="meta">무료 · 소스 공개 · 버전 {version}<br />macOS 14 이상, Apple 칩·Intel</p>
+        </div>
+      </div>
+
+      <div class="demo" data-demo data-state="watching">
+        <Stage brightness={68} />
+        <div class="panel" role="group" aria-label="커튼콜 창 미리보기">
+          <div class="panel-head">
+            <img src={`${base}CurtainCall.svg`} alt="" width="28" height="28" />
+            <b>커튼콜</b>
+            <span class="more" aria-hidden="true"><Icon name="More" size={16} /></span>
+          </div>
+          <div class="status" aria-live="polite">
+            <p class="status-line">
+              <i class="dot" aria-hidden="true"></i>
+              <span class="status-title" data-title>접속 대기 중</span>
+              <span class="timer" data-timer hidden aria-hidden="true">00:00:00</span>
+            </p>
+            <p class="status-detail" data-detail><span class="ph">원격으로 들어오면</span> <span class="ph">커튼이 닫히고 밝기를 0%로 낮춥니다.</span></p>
+          </div>
+          <ul class="rows" aria-hidden="true">
+            <li><Icon name="DisplayMoon" size={17} />접속 시 화면 어둡게<i class="switch on"></i></li>
+            <li><Icon name="Power" size={17} />로그인 시 자동 실행<i class="switch on"></i></li>
+          </ul>
+        </div>
+        <button class="btn try" type="button" data-try aria-describedby="try-note">
+          <span class="try-icon"><Icon name="Play" size={15} /></span><span data-try-label>폰으로 접속해 보기</span>
+        </button>
+        <p class="try-note" id="try-note">이 페이지 안에서만 움직이는 시연이에요.<br />실제 화면 밝기는 그대로예요.</p>
+      </div>
+    </section>
+
+    <section class="scene wrap" aria-labelledby="scene-title">
+      <h2 id="scene-title">이럴 때 필요해요</h2>
+      <ol class="script">
+        <li>
+          <p class="line"><span>퇴근길 지하철에서</span> <span>폰으로</span> <span>회사 맥북에 들어가요.</span></p>
+        </li>
+        <li>
+          <p class="line"><span>자리는 비어 있는데,</span> <span>맥북 화면에서는</span> <span><span>내가 여는</span> <span>메일과 메신저가</span></span> <span>그대로 넘어가요.</span></p>
+          <p class="aside"><span class="ph">맥 기본 화면 공유는</span> <span class="ph">폰으로 접속한 동안</span> <span class="ph">맥북 화면을 가려 주지 않아요.</span></p>
+        </li>
+        <li>
+          <p class="line"><span>커튼콜을 켜 두면,</span> <span>들어가는 순간</span> <span>그 화면이 어두워지고</span> <span>나오면 원래대로 돌아와요.</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="how wrap" aria-labelledby="how-title">
+      <div class="how-text">
+        <h2 id="how-title">어떻게 동작하나요</h2>
+        <dl class="facts">
+          <div><dt>1초마다</dt><dd><span class="ph">macOS가 화면 공유 접속 중에</span> <span class="ph">거는 표시를 확인해요.</span></dd></div>
+          <div><dt>1~3초 안에</dt><dd><span class="ph">접속이 확인되면</span> <span class="ph">맥북 내장 화면 밝기를 0%로 낮춰요.</span></dd></div>
+          <div><dt>3~4초 안에</dt><dd><span class="ph">접속이 끝나면</span> <span class="ph">원래 밝기로 돌려놓아요.</span></dd></div>
+          <div><dt>꺼져도</dt><dd><span class="ph">원래 밝기를 파일에 적어 두어서,</span> <span class="ph">앱이 다시 켜질 때 복구해요.</span></dd></div>
+        </dl>
+        <p class="note">
+          <span class="ph">다른 Mac에서 화면 공유</span> <span class="ph"><b>고성능</b> 모드로 들어오면</span> <span class="ph">macOS가 내장 화면을 직접 꺼요.</span> <span class="ph">그때는 커튼콜이 그 상태를 알려 주고,</span> <span class="ph">끝나면 원래 밝기로 맞춰 놓아요.</span>
+        </p>
+      </div>
+      <figure class="shots">
+        <div class="shot-row">
+          <img src={`${base}shots/watching.webp`} width="354" height="498" loading="lazy" alt="커튼콜 창, 접속 대기 중. 노을 무대 위로 커튼이 열려 있고 밝기 68%." />
+          <img src={`${base}shots/closed.webp`} width="354" height="498" loading="lazy" alt="커튼콜 창, 원격 접속 중. 커튼이 닫히고 달이 떠 있으며 밝기 0%." />
+          <img src={`${base}shots/screenOff.webp`} width="354" height="518" loading="lazy" alt="커튼콜 창, 고성능 모드 접속 중. macOS가 내장 화면을 꺼 뒀다는 안내." />
+        </div>
+        <figcaption>
+          <span>접속 대기 중</span><span>원격 접속 중</span><span>고성능 모드 접속 중</span>
+          <small>실제 앱 화면이에요. 최근 접속 기록은 예시예요.</small>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="install wrap" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">설치는 처음 한 번만 조금 번거로워요</h2>
+      <p class="install-why">
+        <span class="ph">커튼콜은 애플 개발자 서명을</span> <span class="ph">받지 않은 앱이라,</span> <span class="ph">처음 열 때</span> <span class="ph">macOS가 확인할 수 없는 앱이라고 경고해요.</span> <span class="ph">아래 순서대로 한 번만 허용하면</span> <span class="ph">그 뒤로는 평범하게 열려요.</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <h3><span class="ph"><code>CurtainCall-{version}.dmg</code>를</span> <span class="ph"><a href={download}>릴리스 페이지</a>에서 받아요.</span></h3>
+        </li>
+        <li>
+          <h3><span class="ph">DMG를 열고 커튼콜을</span> <span class="ph"><span class="ph">응용 프로그램 폴더로</span> <span class="ph">끌어다 놓아요.</span></span></h3>
+        </li>
+        <li>
+          <h3><span class="ph">커튼콜을 열면</span> <span class="ph">경고 창이 떠요.</span> <span class="ph"><b>완료</b>를 눌러 닫아 주세요.</span></h3>
+          <p><span class="ph">macOS 14에서는 <b>취소</b>일 수 있어요.</span> <span class="ph"><b>휴지통으로 이동</b>은 누르지 마세요.</span> <span class="ph">앱이 지워져요.</span></p>
+        </li>
+        <li>
+          <h3><span class="ph"><b>시스템 설정</b> →</span> <span class="ph"><b>개인정보 보호 및 보안</b>에서</span> <span class="ph"><span class="ph">맨 아래</span> <span class="ph"><b>그래도 열기</b>를 눌러요.</span></span></h3>
+          <p><span class="ph">Mac 암호를 넣고</span> <span class="ph">한 번 더 <b>열기</b>를 누르면</span> <span class="ph">메뉴 막대에 커튼 아이콘이 생겨요.</span></p>
+        </li>
+        <li>
+          <h3><span class="ph">커튼 아이콘을 눌러 창을 열고</span> <span class="ph"><b>로그인 시 자동 실행</b>을 켜 주세요.</span></h3>
+          <p><span class="ph">처음에는 꺼져 있어요.</span> <span class="ph">켜 두면 Mac을 다시 켜도</span> <span class="ph">커튼콜이 함께 시작돼요.</span></p>
+        </li>
+      </ol>
+      <details class="terminal">
+        <summary>터미널이 편하다면</summary>
+        <p><span class="ph">앱을 응용 프로그램 폴더로 옮긴 뒤</span> <span class="ph">아래 명령을 한 번 실행하면</span> <span class="ph">경고 없이 열려요.</span></p>
+        <pre><code>xattr -dr com.apple.quarantine /Applications/커튼콜.app</code></pre>
+      </details>
+    </section>
+
+    <section class="know wrap" aria-labelledby="know-title">
+      <h2 id="know-title">알아 두세요</h2>
+      <dl class="caveats">
+        <div><dt>잠금 기능이 아니에요</dt><dd><span class="ph">화면만 어두워져요.</span> <span class="ph">옆 사람이 키보드를 만지거나</span> <span class="ph">밝기를 올릴 수 있어요.</span></dd></div>
+        <div><dt>맥 기본 화면 공유만 알아채요</dt><dd><span class="ph">TeamViewer, AnyDesk,</span> <span class="ph">크롬 원격 데스크톱으로 들어오면</span> <span class="ph">동작하지 않아요.</span></dd></div>
+        <div><dt>맥북 내장 화면만 조절해요</dt><dd><span class="ph">외장 모니터는 그대로예요.</span> <span class="ph">로그인하기 전 화면에서도</span> <span class="ph">동작하지 않아요.</span></dd></div>
+        <div><dt>큰 macOS 업데이트 뒤에는</dt><dd><span class="ph">macOS 내부 기능으로 밝기를 바꿔서,</span> <span class="ph">업데이트 뒤에 안 될 수 있어요.</span> <span class="ph">그럴 땐 GitHub에 알려 주세요.</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="close wrap" aria-labelledby="close-title">
+      <h2 id="close-title"><span class="ph">켜 두고</span> <span class="ph">잊어도 되는 커튼</span></h2>
+      <a class="btn primary" href={download}>macOS용 받기</a>
+      <p class="meta">무료 · <a href={`${repo}/blob/main/LICENSE`}>이용 약관</a> · <a href={repo}>소스 보기</a> · <a href={`${repo}/issues`}>문제 알리기</a></p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>커튼콜 {version} · <a href={repo}>github.com/harry-qa/curtaincall</a></p>
+  </footer>
+
+  <script>
+    import { setupDemo } from '../scripts/demo';
+    setupDemo();
+  </script>
+</Base>
